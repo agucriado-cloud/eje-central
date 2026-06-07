@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Eje Central del Libro de Mormón</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#0f1f1f;
+  color:#ddd;
+  font-family:'Georgia','Garamond',serif;
+  line-height:1.95;
+}
+.container { max-width:1400px; margin:0 auto; padding:40px 20px; }
+h1 { color:#d4af37; font-size:3em; text-align:center; margin-bottom:15px; }
+.subtitle { text-align:center; color:#99cc99; font-size:1.15em; margin-bottom:50px; font-style:italic; }
+
+.thesis {
+  background:linear-gradient(135deg, rgba(212,175,55,0.2) 0%, rgba(153,204,153,0.1) 100%);
+  border:2px solid #d4af37;
+  padding:35px;
+  margin-bottom:50px;
+  border-radius:6px;
+  text-align:center;
+}
+
+.thesis h2 {
+  color:#d4af37;
+  font-size:1.8em;
+  margin-bottom:20px;
+}
+
+.thesis p {
+  color:#bbb;
+  font-size:1.1em;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.axis-visual {
+  background:#1a2a2a;
+  border:2px solid #2a5a5a;
+  padding:40px;
+  margin:40px 0;
+  border-radius:6px;
+  text-align:center;
+}
+
+.axis-visual h3 {
+  color:#d4af37;
+  margin-bottom:30px;
+  font-size:1.3em;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.axis-flow {
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.axis-point {
+  background:#0a1a1a;
+  border:2px solid #d4af37;
+  padding:20px 25px;
+  border-radius:6px;
+  min-width:150px;
+  text-align:center;
+  color:#d4af37;
+  font-weight:bold;
+  font-size:1.05em;
+}
+
+.arrow {
+  color:#99cc99;
+  font-size:1.5em;
+  font-weight:bold;
+}
+
+.chapters-grid {
+  display:grid;
+  grid-template-columns:repeat(5, 1fr);
+  gap:25px;
+  margin:50px 0;
+}
+
+.chapter {
+  background:#1a2a2a;
+  border-left:6px solid #d4af37;
+  padding:30px;
+  border-radius:6px;
+  position:relative;
+}
+
+.chapter h3 {
+  color:#d4af37;
+  margin-bottom:15px;
+  font-size:1.3em;
+}
+
+.chapter .reference {
+  color:#99cc99;
+  font-weight:bold;
+  font-size:0.95em;
+  margin-bottom:20px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.chapter .doctrine {
+  background:#0a1a0a;
+  border-left:4px solid #99cc99;
+  padding:15px;
+  margin:15px 0;
+  font-style:italic;
+  color:#a8d8a8;
+  font-size:0.95em;
+  line-height:1.8;
+}
+
+.chapter .explanation {
+  color:#ccc;
+  font-size:0.95em;
+  line-height:1.85;
+  margin:15px 0;
+}
+
+.chapter .key {
+  background:rgba(212,175,55,0.1);
+  padding:12px;
+  border-radius:4px;
+  margin-top:15px;
+  color:#d4af37;
+  font-weight:bold;
+  font-size:0.9em;
+}
+
+.connections-section {
+  background:#1a1a1a;
+  border:2px solid #2a5a5a;
+  padding:40px;
+  margin:50px 0;
+  border-radius:6px;
+}
+
+.connections-section h2 {
+  color:#d4af37;
+  font-size:2em;
+  margin-bottom:30px;
+  text-align:center;
+}
+
+.connection-flow {
+  background:#0a2a2a;
+  border:1px solid #2a5a5a;
+  padding:25px;
+  margin-bottom:25px;
+  border-radius:6px;
+}
+
+.connection-flow h4 {
+  color:#99cc99;
+  margin-bottom:15px;
+  font-size:1.1em;
+}
+
+.connection-flow p {
+  color:#bbb;
+  line-height:1.9;
+  margin-bottom:10px;
+}
+
+.connection-flow .verse {
+  background:rgba(153,204,153,0.1);
+  border-left:4px solid #99cc99;
+  padding:12px;
+  margin:15px 0;
+  font-style:italic;
+  color:#a8d8a8;
+}
+
+.hierarchy {
+  background:linear-gradient(180deg, #1a2a2a 0%, #0a1a1a 100%);
+  border:2px solid #d4af37;
+  padding:35px;
+  margin:40px 0;
+  border-radius:6px;
+}
+
+.hierarchy h2 {
+  color:#d4af37;
+  margin-bottom:30px;
+  font-size:1.8em;
+  text-align:center;
+}
+
+.hierarchy-level {
+  background:#0a1a0a;
+  border:1px solid #2a5a5a;
+  padding:20px;
+  margin-bottom:20px;
+  border-radius:4px;
+  border-left:6px solid #d4af37;
+}
+
+.hierarchy-level h4 {
+  color:#d4af37;
+  margin-bottom:10px;
+  font-size:1.1em;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+
+.hierarchy-level p {
+  color:#bbb;
+  line-height:1.8;
+}
+
+.synthesis {
+  background:linear-gradient(135deg, rgba(153,204,153,0.15) 0%, rgba(212,175,55,0.1) 100%);
+  border:2px solid #99cc99;
+  padding:40px;
+  margin:50px 0;
+  border-radius:6px;
+}
+
+.synthesis h2 {
+  color:#99cc99;
+  font-size:1.8em;
+  margin-bottom:25px;
+}
+
+.synthesis p {
+  color:#bbb;
+  font-size:1.05em;
+  line-height:2;
+  margin-bottom:15px;
+}
+
+.synthesis strong {
+  color:#d4af37;
+}
+
+@media(max-width:1200px) {
+  .chapters-grid { grid-template-columns:repeat(2, 1fr); }
+}
+
+@media(max-width:768px) {
+  .chapters-grid { grid-template-columns:1fr; }
+  .axis-flow { flex-direction:column; gap:10px; }
+  h1 { font-size:2em; }
+  .thesis { padding:20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📖 EL LIBRO DE MORMÓN</h1>
+<p class="subtitle">El Eje Central y Sus 5 Capítulos Fundamentales</p>
+
+<div class="thesis">
+<h2>La Estructura Teológica Central</h2>
+<p>
+El Libro de Mormón presenta un único eje coherente:
+</p>
+<p style="color:#d4af37; font-size:1.2em;">
+<strong>La Expiación de Cristo como el Poder que Permite la Libertad, la Identidad y la Redención Completa</strong>
+</p>
+<p style="margin-top:20px;">
+Este eje se desarrolla a través de cinco verdades doctrinales interconectadas que forman una arquitectura teológica completa.
+</p>
+</div>
+
+<div class="axis-visual">
+<h3>El Movimiento del Eje</h3>
+<div class="axis-flow">
+<div class="axis-point">Libertad<br>(Albedrío)</div>
+<span class="arrow">→</span>
+<div class="axis-point">Caída<br>(Realidad)</div>
+<span class="arrow">→</span>
+<div class="axis-point">Expiación<br>(Poder)</div>
+<span class="arrow">→</span>
+<div class="axis-point">Fe<br>(Conocimiento)</div>
+<span class="arrow">→</span>
+<div class="axis-point">Testimonio<br>(Comunidad)</div>
+</div>
+</div>
+
+<h2 style="color:#d4af37; font-size:2.2em; text-align:center; margin:50px 0 40px;">
+Los 5 Capítulos: La Arquitectura Completa
+</h2>
+
+<div class="chapters-grid">
+
+<!-- CHAPTER 1 -->
+<div class="chapter">
+<h3>1. El Albedrío y la Caída</h3>
+<div class="reference">2 Nephi 2</div>
+
+<div class="doctrine">
+"Es indispensable que haya una oposición en todas las cosas... Adán cayó para que los hombres existiesen; y existen los hombres para que tengan gozo."
+</div>
+
+<div class="explanation">
+Lehi enseña la estructura fundamental: sin libertad genuina (oposición real), no hay significado. La caída NO es un fracaso cósmico sino la estructura divina de la existencia.
+</div>
+
+<div class="key">
+🔑 VERDAD CENTRAL: La libertad requiere la posibilidad real del error.
+</div>
+</div>
+
+<!-- CHAPTER 2 -->
+<div class="chapter">
+<h3>2. La Expiación: El Poder</h3>
+<div class="reference">3 Nephi 11</div>
+
+<div class="doctrine">
+"He aquí, soy Jesucristo, a quien los profetas testificaron que vendría... Estos son mis heridas... por las cuales sois sanados."
+</div>
+
+<div class="explanation">
+Cristo no aparece en teoría sino en carne. Las heridas son literales. La expiación no es metáfora sino poder real que transforma al que la recibe.
+</div>
+
+<div class="key">
+🔑 VERDAD CENTRAL: El poder de cambio es infinito, no temporal.
+</div>
+</div>
+
+<!-- CHAPTER 3 -->
+<div class="chapter">
+<h3>3. El Alcance Universal</h3>
+<div class="reference">3 Nephi 15</div>
+
+<div class="doctrine">
+"Tengo otras ovejas que no son de este rebaño... y debo traerlas también... serán un rebaño y un pastor."
+</div>
+
+<div class="explanation">
+La expiación no es particular sino universal. No es para un pueblo elegido sino para toda la humanidad. La verdad es plural: muchas ovejas, un pastor.
+</div>
+
+<div class="key">
+🔑 VERDAD CENTRAL: La salvación es tanto para el individuo como para la comunidad.
+</div>
+</div>
+
+<!-- CHAPTER 4 -->
+<div class="chapter">
+<h3>4. La Fe: El Mecanismo</h3>
+<div class="reference">Ether 12</div>
+
+<div class="doctrine">
+"Fe no es un conocimiento perfecto... si no fuera por la esperanza de las cosas que no se ven... cada persona perecería."
+</div>
+
+<div class="explanation">
+La fe no es credulidad ciega sino el acto de confiar en lo que es verdadero sin prueba sensorial. Es el mecanismo mediante el cual la verdad entra en tu vida.
+</div>
+
+<div class="key">
+🔑 VERDAD CENTRAL: La fe es acción basada en verdad parcial.
+</div>
+</div>
+
+<!-- CHAPTER 5 -->
+<div class="chapter">
+<h3>5. El Testimonio Personal</h3>
+<div class="reference">Moroni 10</div>
+
+<div class="doctrine">
+"Pregunta a Dios con corazón sincero, con intención real, teniendo fe en Cristo... él manifestará la verdad por el Espíritu Santo."
+</div>
+
+<div class="explanation">
+El conocimiento final no viene de la autoridad sino de la experiencia personal. Moroni cierra el libro con una invitación a probar por ti mismo.
+</div>
+
+<div class="key">
+🔑 VERDAD CENTRAL: La verdad es verificable mediante la experiencia personal.
+</div>
+</div>
+
+</div>
+
+<div class="connections-section">
+<h2>Cómo Se Conectan Los 5 Capítulos</h2>
+
+<div class="connection-flow">
+<h4>Conexión 1: Libertad → Caída → Expiación</h4>
+<p>
+La libertad es el don fundamental (2 Nephi 2). La caída es el resultado inevitable de la libertad genuina. Pero la caída no es el final — es el punto de entrada para la expiación (3 Nephi 11). Sin caída, no hay necesidad de expiación. Sin expiación, la caída sería destructiva.
+</p>
+<div class="verse">
+"La expiación satisface las demandas de la justicia" (2 Nephi 9:21) — la estructura matemática del universo moral se restaura.
+</div>
+</div>
+
+<div class="connection-flow">
+<h4>Conexión 2: Expiación Universal → Fe Individual</h4>
+<p>
+La expiación es universal (3 Nephi 15) — disponible para TODOS. Pero su poder entra en la vida individual solo mediante la fe (Ether 12). Dos movimientos: de lo universal a lo individual, de lo objetivo a lo subjetivo. La fe es el puente.
+</p>
+<div class="verse">
+"Fe es plantando la palabra en tu corazón y observando si crece" (Alma 32:28) — la fe es experimental.
+</div>
+</div>
+
+<div class="connection-flow">
+<h4>Conexión 3: Fe → Testimonio Verificado</h4>
+<p>
+La fe inicial es confianza sin prueba (Ether 12). Pero la fe madura exige verificación — la experiencia personal (Moroni 10). Moroni no te pide que creas su palabra sino que pruebes por ti mismo. Este es el ciclo completo: promesa → fe → verificación → testimonio.
+</p>
+<div class="verse">
+"Recibirás un testimonio de la veracidad de estas cosas" (Moroni 10:4) — la verdad es confirmada por experiencia.
+</div>
+</div>
+
+<div class="connection-flow">
+<h4>Conexión 4: Albedrío → Responsabilidad → Gracia</h4>
+<p>
+El albedrío es absoluto (2 Nephi 2). Eres completamente responsable de tus elecciones. Pero la expiación (3 Nephi 11) no anula tu responsabilidad — la presupone. "He limpiado lo que hiciste" no significa "no fue tu culpa" sino "tu culpa está perdonada y puedes comenzar de nuevo."
+</p>
+<div class="verse">
+"Arrepentimiento genuino" (2 Nephi 9:21) — el cambio de dirección que presupone que fuiste en la dirección equivocada.
+</div>
+</div>
+
+<div class="connection-flow">
+<h4>Conexión 5: Lo Comunitario + Lo Individual = La Iglesia</h4>
+<p>
+El Libro de Mormón es la historia de pueblos (comunitario) pero también de conversiones individuales. Las "otras ovejas" (3 Nephi 15) son tanto pueblos como individuos. El testimonio (Moroni 10) es personal pero se comparte. La fe (Ether 12) se fortalece en comunidad pero se verifica individualmente.
+</p>
+<div class="verse">
+"Mi iglesia es mi pueblo" (D&C 10:67) — la comunidad es extensión de la verdad individual.
+</div>
+</div>
+
+</div>
+
+<div class="hierarchy">
+<h2>La Jerarquía de Verdades</h2>
+
+<div class="hierarchy-level">
+<h4>Nivel 1: Libertad (2 Nephi 2)</h4>
+<p>
+La verdad más fundamental. Sin libertad genuina, no hay humanidad. Todo lo demás depende de esto. Es el terreno de juego en el que todas las otras verdades operan.
+</p>
+</div>
+
+<div class="hierarchy-level">
+<h4>Nivel 2: Expiación (3 Nephi 11)</h4>
+<p>
+El poder que hace posible la redención. No es información sino poder transformador. Todo lo demás apunta aquí.
+</p>
+</div>
+
+<div class="hierarchy-level">
+<h4>Nivel 3: Universalidad (3 Nephi 15)</h4>
+<p>
+La expiación es para todos. No es privilegio sino derecho inherente a la humanidad. Amplía la comprensión de quién está incluido.
+</p>
+</div>
+
+<div class="hierarchy-level">
+<h4>Nivel 4: Fe (Ether 12)</h4>
+<p>
+El mecanismo de activación. Cómo la verdad entra en tu vida. No es intelectual sino actitudinal — es confianza expresada en acción.
+</p>
+</div>
+
+<div class="hierarchy-level">
+<h4>Nivel 5: Testimonio (Moroni 10)</h4>
+<p>
+La verificación personal. El cierre del círculo. Tu propia experiencia es el juez final de la verdad. La comunidad testifica juntos pero cada uno verifica por sí mismo.
+</p>
+</div>
+
+</div>
+
+<div class="synthesis">
+<h2>La Síntesis: El Propósito del Libro de Mormón</h2>
+
+<p>
+El Libro de Mormón no es un tratado teológico abstracto. Es un documento <strong>funcional</strong> que enseña cómo funciona la expiación de Cristo en la vida real.
+</p>
+
+<p>
+<strong>Argumento Central:</strong>
+</p>
+<p>
+Eres libre (2 Nephi 2). Esta libertad requiere la posibilidad de fallar. Fallarás (es inevitable). Pero cuando falles, hay un poder que te redime completamente (3 Nephi 11). Este poder es universal y disponible para todos (3 Nephi 15). Entra en tu vida mediante la fe — no creencia ciega sino confianza basada en verdad parcial (Ether 12). Y el conocimiento final viene de tu propia experiencia verificada (Moroni 10).
+</p>
+
+<p style="margin-top:20px;">
+<strong>El Ciclo Completo:</strong>
+</p>
+<p>
+Libertad → Responsabilidad → Caída → Redención → Verificación → Comunidad → Repeating.
+</p>
+
+<p style="margin-top:20px;">
+No es lineal sino cíclico. Cada acto de fe te regresa al ciclo. Cada ciclo es una oportunidad de crecimiento más profundo.
+</p>
+
+<p style="margin-top:25px; background:rgba(212,175,55,0.1); padding:20px; border-radius:4px;">
+<strong>Conclusión:</strong> El Libro de Mormón enseña que la expiación de Cristo no es un evento histórico remoto sino el <strong>poder operativo activo en tu vida presente.</strong> No es información que consumes sino verdad que vives.
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
